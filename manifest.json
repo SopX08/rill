@@ -1,0 +1,11 @@
+{
+  "schema": 4,
+  "required_executas": [],
+  "optional_executas": [],
+  "tags": ["game", "puzzle", "relaxing", "water"],
+  "ui": {
+    "bundle": {"format": "static-spa", "entry": "index.html", "external_origins": []},
+    "views": [{"name": "main", "title": "Rill", "default": true, "min_size": {"w": 360, "h": 480}, "default_size": {"w": 1100, "h": 850}, "max_size": {"w": 1920, "h": 1600}, "single_instance": true}],
+    "browser_permissions": []
+  }
+}
