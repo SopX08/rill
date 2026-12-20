@@ -2,6 +2,16 @@
 
 A complete six-garden water-routing puzzle. Rotate canals to connect the spring, every canal, three flowers, and the pond without open ends. A small moment of calm, playable with a mouse, touch, or keyboard.
 
+[Play Rill](https://sopx08.github.io/rill/)
+
+## Screenshots
+
+Real captures of the working browser game: a fresh first garden and a completed third garden using the optional hints.
+
+![Fresh first garden](rill-first-garden.jpg)
+
+![Completed third garden](rill-completed-garden.jpg)
+
 ## Run
 
 Node.js 18+; no dependencies or API keys. Run `npm start`, then open http://localhost:4174. `PORT` changes the port. `npm test` checks the game engine. The browser files can also be served by any ordinary static HTTP host. Opening index.html as file:// will not load the JavaScript modules in some browsers.
@@ -17,7 +27,7 @@ Node.js 18+; no dependencies or API keys. Run `npm start`, then open http://loca
 
 ## Technical approach
 
-Each hand-designed level is a path embedded in a 5×5 board. Tile ports rotate in quarter-turns. A breadth-first traversal follows only reciprocal edges; it counts wet tiles, flowers, and unmatched ports. Winning requires connectivity, not merely reaching an outlet, so short routes cannot skip part of the puzzle. Hints align one tile against the known fixture solution; they do not pretend to be an AI system. Engine tests verify all six solutions, unsolved starts, hint termination, disconnected components, leaks, rotation invariance and invalid levels.
+Each fixed level is a path embedded in a 5×5 board. Tile ports rotate in quarter-turns. A breadth-first traversal follows only reciprocal edges; it counts wet tiles, flowers, and unmatched ports. Winning requires connectivity, not merely reaching an outlet, so short routes cannot skip part of the puzzle. Hints align one tile against the known fixture solution; they do not pretend to be an AI system. Engine tests verify all six solutions, unsolved starts, hint termination, disconnected components, leaks, rotation invariance and invalid levels.
 
 The UI uses semantic buttons, textual flow states, keyboard controls, visible focus and reduced-motion support. No backend, analytics, ads, external assets, remote fonts, or AI inference. System fonts supply the type. localStorage holds only six best leaf counts on this browser. It is not a cloud save. The game is an abstract puzzle, not a real hydrological simulation or evidence of real-world water savings.
 

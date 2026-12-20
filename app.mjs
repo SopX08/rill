@@ -30,7 +30,7 @@ function render(focusIndex){
  }
  $('#board').replaceChildren(...cells);
  $('#status').className='status'+(state.won?' win':'');
- $('#status').textContent=state.won?(level.index===LEVEL_COUNT-1?'Every garden is blooming. You found your flow. Replay any garden to use fewer hints.':`A little garden, fully alive. ${hints===0?'Three leaves — all your own turns.':`Finished with ${hints} hint${hints===1?'':'s'}.`}`):`${state.watered===0?'The flowers are waiting.':`${state.watered} flower${state.watered===1?' is':'s are'} drinking.`} ${state.leaks.length} open end${state.leaks.length===1?'':'s'} along the flowing route. Connect every canal to finish.`;
+ $('#status').textContent=state.won?(level.index===LEVEL_COUNT-1?'This garden is blooming. Explore the others, or replay with fewer hints.':`A little garden, fully alive. ${hints===0?'Three leaves — all your own turns.':`Finished with ${hints} hint${hints===1?'':'s'}.`}`):`${state.watered===0?'The flowers are waiting.':`${state.watered} flower${state.watered===1?' is':'s are'} drinking.`} ${state.leaks.length} open end${state.leaks.length===1?'':'s'} along the flowing route. Connect every canal to finish.`;
  $('#undo').disabled=!history.length;$('#hint').disabled=state.won;$('#next').hidden=!state.won||level.index===LEVEL_COUNT-1;
  if(focusIndex!==undefined)$(`[data-tile="${focusIndex}"]`)?.focus();
 }
