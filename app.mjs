@@ -5,7 +5,7 @@ let best=Array(LEVEL_COUNT).fill(0);
 try{const x=JSON.parse(localStorage.getItem('rill-progress-v1'));if(Array.isArray(x))best=best.map((_,i)=>Number.isInteger(x[i])&&x[i]>=0&&x[i]<=3?x[i]:0);}catch{}
 function save(){try{localStorage.setItem('rill-progress-v1',JSON.stringify(best));}catch{}}
 const endpoints=[[50,0],[100,50],[50,100],[0,50]];
-function drawTile(t,wet){const points=ports(t).map(d=>endpoints[d]);const shape=points.length===1?`M50 50L${points[0].join(' ')}`:`M${points[0].join(' ')}L50 50L${points[1].join(' ')}`;return `<svg viewBox="0 0 100 100" aria-hidden="true"><path class="channel" d="${shape}"/><path class="channel-inner" d="${shape}"/>${wet?`<path class="flow-mark" d="${shape}"/>`:''}</svg>${t.garden?'<span class="flower" aria-hidden="true">✿</span>':''}${t.fixed?`<span class="anchor" aria-hidden="true">${t.kind==='spring'?'IN':'OUT'}</span>`:''}`;}
+function drawTile(t,wet){const points=ports(t).map(d=>endpoints[d]);const shape=points.map(p=>`M50 50L${p.join(' ')}`).join(' ');return `<svg viewBox="0 0 100 100" aria-hidden="true"><path class="channel" d="${shape}"/><path class="channel-inner" d="${shape}"/>${wet?`<path class="flow-mark" d="${shape}"/>`:''}</svg>${t.garden?'<span class="flower" aria-hidden="true">✿</span>':''}${t.fixed?`<span class="anchor" aria-hidden="true">${t.kind==='spring'?'IN':'OUT'}</span>`:''}`;}
 function stash(){history.push({rotations:level.tiles.map(t=>t.rotation),moves,hints});}
 function load(index){level=makeLevel(index);moves=0;hints=0;history=[];render();}
 function turn(i,delta=1){if(level.tiles[i].fixed)return;stash();level.tiles[i].rotation=(level.tiles[i].rotation+delta+4)%4;moves++;render(i);}
@@ -13,7 +13,7 @@ function render(focusIndex){
  const state=inspect(level.tiles);
  if(state.won){const leaves=hints===0?3:hints<=2?2:1;best[level.index]=Math.max(best[level.index],leaves);save();}
  $('#levels').replaceChildren(...Array.from({length:LEVEL_COUNT},(_,i)=>{const b=document.createElement('button');b.className='level-button'+(i===level.index?' active':'');b.setAttribute('aria-current',i===level.index?'step':'false');b.innerHTML=`<span class="number">${String(i+1).padStart(2,'0')}</span><span>${makeLevel(i).name}</span><span class="leaves" aria-label="${best[i]} leaves">${'◆'.repeat(best[i])}</span>`;b.addEventListener('click',()=>load(i));return b;}));
- $('#level-kicker').textContent=`GARDEN ${String(level.index+1).padStart(2,'0')} OF 06`;
+ $('#level-kicker').textContent=`GARDEN ${String(level.index+1).padStart(2,'0')} OF ${String(LEVEL_COUNT).padStart(2,'0')}`;
  $('#level-name').textContent=level.name;$('#best').textContent=best[level.index]?`${'◆'.repeat(best[level.index])} best bloom`:'A fresh start';
  $('#flowers').textContent=`${state.watered} / ${state.totalGardens}`;$('#moves').textContent=moves;$('#flow').textContent=`${state.wet.size} / ${level.tiles.length}`;
  const cells=[];

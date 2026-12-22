@@ -13,6 +13,7 @@ const direction=(a,b)=>steps.findIndex(([r,c])=>a[0]+r===b[0]&&a[1]+c===b[1]);
 export const ports=tile=>tile.base.map(d=>(d+tile.rotation)%4).sort();
 export const samePorts=(a,b)=>a.length===b.length&&a.every((d,i)=>d===b[i]);
 export function makeLevel(index){
+ if(index===paths.length)return makeFork(index);
  if(!Number.isInteger(index)||!paths[index]) throw new RangeError('Unknown garden');
  const path=paths[index];
  const gardens=new Set([Math.floor(path.length*.28),Math.floor(path.length*.52),Math.floor(path.length*.77)]);
@@ -25,7 +26,24 @@ export function makeLevel(index){
  });
  return {index,name:names[index],tiles};
 }
-export const LEVEL_COUNT=paths.length;
+function makeFork(index){
+ const route=[[2,0],[2,1],[3,1],[3,0],[4,0],[4,1],[4,2],[3,2],[2,2],[1,2],[1,1],[0,1],[0,2],[0,3],[1,3],[2,3],[2,4]];
+ const branch=[[3,2],[3,3],[4,3],[4,4]];
+ const gardenKeys=new Set(['4,0','0,2','4,4']);
+ const adjacency=new Map();
+ for(const path of [route,branch])for(let i=0;i<path.length;i++){
+  const pos=path[i], key=pos.join(','), entry=adjacency.get(key)??{pos,open:new Set()};
+  for(const neighbor of [path[i-1],path[i+1]])if(neighbor)entry.open.add(direction(pos,neighbor));
+  adjacency.set(key,entry);
+ }
+ const tiles=[...adjacency.values()].map(({pos:[row,col],open},i)=>{
+  const key=[row,col].join(','),kind=key==='2,0'?'spring':key==='2,4'?'pond':'canal';
+  const fixed=kind!=='canal', base=[...open].sort();
+  return {row,col,base,solved:0,rotation:fixed?0:1+(7*i+3*index)%3,fixed,garden:gardenKeys.has(key),kind};
+ });
+ return {index,name:'Fork in the stream',tiles};
+}
+export const LEVEL_COUNT=paths.length+1;
 export function inspect(tiles){
  const byPos=new Map(tiles.map((t,i)=>[`${t.row},${t.col}`,i]));
  const source=tiles.findIndex(t=>t.kind==='spring');
